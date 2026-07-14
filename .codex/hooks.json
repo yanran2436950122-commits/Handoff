@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$(git rev-parse --show-toplevel)/.codex/hooks/stop_handoff.py\"",
+            "commandWindows": "python -m handoff.codex_hook",
+            "timeout": 30,
+            "statusMessage": "Submitting Handoff iteration report"
+          }
+        ]
+      }
+    ]
+  }
+}

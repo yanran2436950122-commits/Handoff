@@ -1,0 +1,21 @@
+.venv*/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.uv-cache/
+.idea/
+dist/
+build/
+htmlcov/
+*.egg-info/
+.coverage*
+.env
+.env.*
+!.env.example
+*.pyc
+*.sqlite3
+.handoff/project.json
+
+# Legacy repository-only Skills from pre-0.3 local installations.
+.agents/skills/handoff-chatgpt-planner/
+.agents/skills/handoff-codex-loop/

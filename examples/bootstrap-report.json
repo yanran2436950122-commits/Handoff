@@ -1,0 +1,9 @@
+{
+  "summary": "将仓库需求作为初始项目简报。",
+  "completed": [],
+  "recommended_next_step": "规划第一个有边界的实现循环。",
+  "phase": "foundation",
+  "metadata": {
+    "source": "manual_bootstrap"
+  }
+}

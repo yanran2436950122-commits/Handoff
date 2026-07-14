@@ -1,0 +1,9 @@
+{
+  "outcome": "blocked",
+  "summary": "缺少外部签名凭据，无法继续发布。",
+  "evidence": [],
+  "questions": [
+    "请提供发布签名凭据，或明确允许跳过签名。"
+  ],
+  "resolved_by": "chatgpt"
+}

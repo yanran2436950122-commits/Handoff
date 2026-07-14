@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "handoff-loop"
+version = "0.3.0"
+description = "连接外部规划模型与可替换编码 Agent 的可审计无人值守工程循环。"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Handoff contributors" }]
+dependencies = [
+  "mcp>=1.28,<2",
+  "pydantic>=2.10,<3",
+  "PyYAML>=6.0,<7",
+  "typer>=0.15,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.9,<1",
+]
+
+[project.scripts]
+handoff = "handoff.cli:app"
+handoff-mcp = "handoff.mcp_server:main"
+handoff-mcp-http = "handoff.mcp_server:http_main"
+handoff-codex-stop = "handoff.codex_hook:main"
+handoff-loopd = "handoff.loopd_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/handoff"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

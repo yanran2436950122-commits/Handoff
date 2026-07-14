@@ -1,0 +1,29 @@
+{
+  "name": "handoff",
+  "version": "0.3.0",
+  "description": "在外部规划模型与可替换编码 Agent 之间运行可审计的无人值守工程循环。",
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "planning",
+    "workflow",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Handoff",
+    "shortDescription": "可审计的外部工程循环",
+    "longDescription": "统一 Skill 按运行时上下文选择 Planner、Coding Agent 或 Observer 路径，MCP 强制执行固定角色权限。",
+    "developerName": "Handoff 贡献者",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "使用 $handoff-autonomous-loop 按当前状态继续或审计 Handoff 工程循环。"
+    ]
+  }
+}

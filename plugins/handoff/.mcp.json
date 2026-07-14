@@ -1,0 +1,9 @@
+{
+  "handoff": {
+    "command": "handoff-mcp",
+    "env": {
+      "HANDOFF_ROLE": "planner",
+      "HANDOFF_ACTOR_ID": "plugin:personal:planner"
+    }
+  }
+}

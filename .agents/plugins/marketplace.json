@@ -1,0 +1,20 @@
+{
+  "name": "handoff-local",
+  "interface": {
+    "displayName": "Handoff 本地"
+  },
+  "plugins": [
+    {
+      "name": "handoff",
+      "source": {
+        "source": "local",
+        "path": "./plugins/handoff"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

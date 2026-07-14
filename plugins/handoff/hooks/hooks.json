@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ${PLUGIN_ROOT}/hooks/stop_handoff.py",
+            "commandWindows": "python \"%PLUGIN_ROOT%\\hooks\\stop_handoff.py\"",
+            "timeout": 30,
+            "statusMessage": "正在提交 Handoff 迭代报告"
+          }
+        ]
+      }
+    ]
+  }
+}

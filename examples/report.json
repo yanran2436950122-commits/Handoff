@@ -1,0 +1,14 @@
+{
+  "summary": "完成了第一条可执行垂直切片。",
+  "completed": ["新增可运行命令", "新增针对性测试"],
+  "files_changed": ["src/example.py", "tests/test_example.py"],
+  "tests": [
+    {"command": "pytest -q", "outcome": "passed", "details": "8 项通过"}
+  ],
+  "decisions": ["MVP 阶段保持本地持久化"],
+  "blockers": [],
+  "risks": ["尚未在 Windows 验证"],
+  "questions": [],
+  "recommended_next_step": "通过 MCP 客户端验证完整流程。",
+  "phase": "vertical_slice"
+}

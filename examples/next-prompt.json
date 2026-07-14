@@ -1,0 +1,15 @@
+{
+  "objective": "验证本地 Handoff 端到端流程",
+  "prompt": "通过 MCP 完成从报告提交到提示领取的流程。新增一个集成测试：初始化临时项目、提交一份报告、发布一个提示、领取提示并验证状态转换。只修复该测试暴露的缺陷。",
+  "phase": "validation",
+  "acceptance_criteria": [
+    "集成测试覆盖 awaiting_plan -> prompt_ready -> prompt_delivered",
+    "使用同一幂等键重复提交报告不会创建额外周期",
+    "完整测试套件通过"
+  ],
+  "required_checks": ["pytest -q"],
+  "constraints": ["不得新增网络服务", "SQLite 必须保持为唯一持久化层"],
+  "stop_conditions": ["如果 MCP SDK 要求不兼容的 Python 版本则停止"],
+  "rationale": "核心数据路径已经存在，下一项主要风险是集成正确性。",
+  "planner": "chatgpt"
+}

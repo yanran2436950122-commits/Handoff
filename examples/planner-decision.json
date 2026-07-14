@@ -1,0 +1,56 @@
+{
+  "command_id": "planner:<cycle-id>",
+  "action": "continue",
+  "plan_revision": {
+    "summary": "实现不偏离原始目标的最小无人闭环",
+    "mission_alignment": "该计划直接服务 ProjectSpec.goal，不增加产品定位",
+    "architecture_decisions": [
+      "Provider 只能通过 PlannerTrigger 或 CodingAgentController 接入"
+    ],
+    "milestones": [
+      "完成一轮 Planner 到编码 Agent 再回到 Planner 的因果闭环"
+    ],
+    "completion_criteria": [
+      "至少两个连续周期无需人工逐轮点击"
+    ],
+    "constraints": [
+      "不得扩张为通用多智能体编排平台"
+    ],
+    "created_by": "chatgpt"
+  },
+  "feature_review": {
+    "proposal": "执行首个最小垂直切片",
+    "necessity": "它是验证项目核心通信目的的必要步骤",
+    "mission_alignment": "直接验证 Planner 与编码 Agent 的无人交付",
+    "alternatives_considered": [
+      "继续保留人工邮箱，但无法满足无人值守目标"
+    ],
+    "decision": "required",
+    "reviewer_roles": [
+      "product",
+      "architecture",
+      "reliability"
+    ]
+  },
+  "next_prompt": {
+    "objective": "交付一个可验证的最小垂直切片",
+    "prompt": "只实现本轮范围并运行指定检查。",
+    "phase": "foundation",
+    "acceptance_criteria": [
+      "目标行为有自动化测试"
+    ],
+    "required_checks": [
+      "pytest -q"
+    ],
+    "constraints": [
+      "不得增加未审议功能"
+    ],
+    "stop_conditions": [
+      "需要危险操作或人工产品决策"
+    ],
+    "rationale": "这是验证核心闭环的最小一步",
+    "planner": "chatgpt"
+  },
+  "resolution": null,
+  "decided_by": "chatgpt"
+}
