@@ -90,8 +90,11 @@ Planner 只读项目/报告并提交原子决策；Executor 只提交因果绑�
 
 ## 7. ChatGPT/Codex 当前拓扑
 
-个人 ChatGPT 客户端没有报告到达即启动任意对话的通用本地回调，因此使用固定会话 Scheduled task 分钟级轮询。机器和桌面应用必须运行。企业/工作区场景可用 Workspace Agent Trigger 降低延迟。
+ChatGPT desktop 本地项目没有报告到达即启动指定任务的通用本地回调，因此使用固定任务
+Scheduled task 分钟级轮询。机器和桌面应用必须运行。ChatGPT Web 任务不能直接访问本机目录
+或启动本地 STDIO MCP；纯 Web 场景需要经过认证的远程 MCP/App。具备相应工作区能力时，可用
+Workspace Agent Trigger 降低 Planner 唤醒延迟，但 Trigger 不替代 Planner 通过 MCP 回写决策。
 
 Codex 由独立 `handoff-loopd` 唤醒。Hook 是快速报告采集器，不同步等待 ChatGPT。该边界避免 Hook 超时把整个循环锁死。
 
-官方能力参考：[Scheduled tasks](https://developers.openai.com/codex/app/automations)、[Codex Hooks](https://developers.openai.com/codex/hooks)、[Codex non-interactive mode](https://developers.openai.com/codex/noninteractive/)、[Workspace Agent Trigger](https://learn.chatgpt.com/workspace-agents/trigger-runs)。
+官方能力参考：[Scheduled tasks](https://learn.chatgpt.com/docs/automations)、[Codex Hooks](https://developers.openai.com/codex/hooks)、[Codex non-interactive mode](https://developers.openai.com/codex/noninteractive/)、[Workspace Agent Trigger](https://developers.openai.com/workspace-agents/trigger-runs)。

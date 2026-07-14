@@ -8,7 +8,8 @@
 
 1. 安装 Handoff 与插件。
 2. 用不可漂移的原始目标初始化仓库。用户在固定 Planner 会话提出想法后，Planner 用 `handoff_bootstrap_idea` 自动提交唯一 bootstrap report。
-3. 在固定 ChatGPT 会话创建分钟级 Scheduled task，提示词如下：
+3. 在 ChatGPT desktop 的 Work/Codex 本地项目任务中安装插件并新建固定任务，先手工测试下列
+   提示词，再从同一任务创建分钟级 Scheduled task：
 
 ```text
 $handoff-autonomous-loop
@@ -24,13 +25,23 @@ handoff run --project-id <project-id>
 
 ## 运行模式
 
-### 个人 ChatGPT 客户端
+### ChatGPT desktop 本地项目
 
-默认 `ChatGPTScheduledPlannerTrigger` 不做网络调用，只把 Planner Outbox 标为等待固定 Scheduled task。Scheduled task 经角色受限 MCP 拉取报告并写回决策。
+默认 `ChatGPTScheduledPlannerTrigger` 不做网络调用，只把 Planner Outbox 标为等待固定 Scheduled
+task。桌面 Scheduled task 经角色受限的本地 STDIO MCP 拉取报告并写回决策。机器、桌面应用、
+目标仓库和 Handoff 工具必须保持可用。
+
+### ChatGPT Web
+
+Web Scheduled task 不能直接访问本机目录或启动本地 `handoff-mcp`。纯 Web Planner 必须连接
+经过认证的远程 MCP/App。内置 `handoff-mcp-http` 没有应用级认证，只允许回环监听，不能直接
+作为公网生产入口。
 
 ### Workspace Agent
 
-设置 `HANDOFF_WORKSPACE_AGENT_TOKEN` 并传 `--workspace-agent-id`。Trigger API 只负责唤醒；因为当前接口不返回运行结果，Agent 仍必须调用 Handoff MCP 提交 PlannerDecision。
+设置 `HANDOFF_WORKSPACE_AGENT_TOKEN` 并传 `--workspace-agent-id`。Trigger API 只负责唤醒；
+Agent 仍必须调用 Handoff MCP 提交 PlannerDecision。该模式要求工作区资格、Agent ID、访问令牌和
+经过认证的远程 MCP/App，不应把本地回环 HTTP 端口直接暴露公网。
 
 ### 编码 Agent
 

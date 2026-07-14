@@ -13,8 +13,16 @@ htmlcov/
 .env.*
 !.env.example
 *.pyc
+*.db
+*.db-wal
+*.db-shm
 *.sqlite3
-.handoff/project.json
+*.sqlite3-wal
+*.sqlite3-shm
+*.log
+.DS_Store
+Thumbs.db
+.handoff/
 
 # Legacy repository-only Skills from pre-0.3 local installations.
 .agents/skills/handoff-chatgpt-planner/
